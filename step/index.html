@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>가을지기 멈추는 판</title>
+<style>body{margin:12px;background:#14191d;color:#eee;font:16px/1.5 "Apple SD Gothic Neo",sans-serif}iframe{width:844px;height:390px;border:0;display:block}
+fieldset{border:1px solid #556;margin:10px 0 0;padding:6px 10px;width:844px;box-sizing:border-box}label{margin-right:12px;white-space:nowrap}button{font:inherit;padding:10px 16px;margin:10px 6px 0 0}</style></head><body>
+<iframe id="f" src="game.html" title="게임"></iframe>
+<p id="t" role="status">0.0초</p>
+<fieldset><legend>움직이는 쪽</legend><span id="d"></span></fieldset>
+<fieldset><legend>한 번에 흐르는 시간</legend><span id="s"></span></fieldset>
+<button data-k="">기다리기</button><button data-k="KeyJ">베기 J</button><button data-k="Space">구르기 Space</button><button data-k="KeyQ">큰 기술 Q</button><button data-k="KeyE">큰 기술 E</button><button id="r">처음부터</button>
+<script>
+const D={'가만히':[],'위':['KeyW'],'오른쪽 위':['KeyW','KeyD'],'오른쪽':['KeyD'],'오른쪽 아래':['KeyS','KeyD'],'아래':['KeyS'],'왼쪽 아래':['KeyS','KeyA'],'왼쪽':['KeyA'],'왼쪽 위':['KeyW','KeyA']},S={'0.1초':.1,'0.2초':.2,'0.5초':.5};
+const $=i=>document.getElementById(i),F=$('f'),radio=(el,n,o,def)=>{el.innerHTML=Object.keys(o).map(k=>`<label><input type="radio" name="${n}" value="${k}"${k===def?' checked':''}> ${k}</label>`).join('')},val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+radio($('d'),'d',D,'가만히');radio($('s'),'s',S,'0.2초');let T=0;
+const key=(t,c)=>F.contentWindow.dispatchEvent(new F.contentWindow.KeyboardEvent(t,{code:c}));
+function go(k){const w=F.contentWindow,sec=S[val('s')],mv=D[val('d')];if(w.__bs.s.over){w.__run(.5);$('t').textContent=T.toFixed(1)+'초, 끝난 판';return}for(const c of mv)key('keydown',c);if(k)key('keydown',k);w.__run(sec);if(k)key('keyup',k);for(const c of mv)key('keyup',c);T+=sec;$('t').textContent=T.toFixed(1)+'초'+(w.__bs.s.over?', 끝난 판':'')}
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>go(b.dataset.k);
+$('r').onclick=()=>{T=0;F.contentWindow.location.reload();$('t').textContent='0.0초'};
+F.onload=()=>setTimeout(()=>F.contentWindow.__run(.1),50);
+</script></body></html>
