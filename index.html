@@ -15,18 +15,15 @@ html,body{position:fixed;inset:0;overflow:hidden;background:#0b1a1e;overscroll-b
 -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 canvas{position:absolute;left:0;top:0;image-rendering:pixelated;touch-action:none;transform-origin:0 0;pointer-events:none}
 #safe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#again{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:none;min-width:148px;min-height:60px;padding:10px 34px;
-font:800 26px/1.2 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#fff4dc;background:#7c1f1d;border:0;
-box-shadow:0 0 0 3px #180a0c,0 0 0 6px #e0a552,0 0 0 9px #180a0c;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
-#again.win{color:#3a1408;background:#ffcf5e;box-shadow:0 0 0 3px #180a0c,0 0 0 6px #fff0b0,0 0 0 9px #180a0c}
-#again.lose{color:#d5dce6;background:#232a36;box-shadow:0 0 0 3px #0a0d14,0 0 0 6px #566072,0 0 0 9px #0a0d14}
-#again:active{filter:brightness(1.25)}
-#again:focus-visible{outline:3px solid #fff;outline-offset:11px}
+#again{position:absolute;display:none;background:none;border:0;font-size:0;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+#again canvas{position:static;display:block}
+#again:active{filter:brightness(1.35)}
+#again:focus-visible{outline:3px solid #fff}
 </style>
 </head>
 <body>
 <canvas id="g"></canvas><canvas id="h"></canvas>
-<button id="again" type="button">다시</button>
+<button id="again" type="button" aria-label="RETRY 재도전"></button>
 <div id="safe"></div>
 <script src="game.js"></script>
 </body>
