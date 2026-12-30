@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1a1e">
+<meta name="robots" content="noindex">
+<title>가을지기</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;inset:0;overflow:hidden;background:#0b1a1e;overscroll-behavior:none;touch-action:none;
+-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+canvas{position:absolute;left:0;top:0;image-rendering:pixelated;touch-action:none;transform-origin:0 0;pointer-events:none}
+#safe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#again{position:absolute;display:none;background:none;border:0;font-size:0;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+#again canvas{position:static;display:block}
+#again:active{filter:brightness(1.35)}
+#again:focus-visible{outline:3px solid #fff}
+</style>
+</head>
+<body>
+<canvas id="g"></canvas><canvas id="h"></canvas>
+<button id="again" type="button" aria-label="RETRY 재도전"></button>
+<div id="safe"></div>
+<script src="game.js"></script>
+</body>
+</html>
